@@ -1,0 +1,47 @@
+[
+  {
+    "iteration": 0,
+    "source_prompt": "v4_strict_format.txt",
+    "action": "seed",
+    "accepted": true,
+    "accuracy": 0.1875,
+    "macro_f1": 0.18850868683305405,
+    "unparseable_rate": 0.0
+  },
+  {
+    "iteration": 1,
+    "action": "proposed_revision",
+    "accepted": false,
+    "prev_accuracy": 0.1875,
+    "prev_macro_f1": 0.18850868683305405,
+    "candidate_accuracy": 0.1875,
+    "candidate_macro_f1": 0.13227106227106228,
+    "candidate_unparseable_rate": 0.0,
+    "candidate_prompt_chars": 441,
+    "current_prompt_chars": 318
+  },
+  {
+    "iteration": 2,
+    "action": "proposed_revision",
+    "accepted": false,
+    "prev_accuracy": 0.1875,
+    "prev_macro_f1": 0.18850868683305405,
+    "candidate_accuracy": 0.1875,
+    "candidate_macro_f1": 0.13227106227106228,
+    "candidate_unparseable_rate": 0.0,
+    "candidate_prompt_chars": 441,
+    "current_prompt_chars": 318
+  },
+  {
+    "iteration": 3,
+    "action": "proposed_revision",
+    "accepted": false,
+    "prev_accuracy": 0.1875,
+    "prev_macro_f1": 0.18850868683305405,
+    "candidate_accuracy": 0.1875,
+    "candidate_macro_f1": 0.13227106227106228,
+    "candidate_unparseable_rate": 0.0,
+    "candidate_prompt_chars": 441,
+    "current_prompt_chars": 318
+  }
+]

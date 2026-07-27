@@ -1,0 +1,157 @@
+[
+  {
+    "prompt_file": "v1_baseline.txt",
+    "n_runs": 3,
+    "temperature": 0.3,
+    "accuracy_mean": 0.18055555555555555,
+    "accuracy_stdev": 0.012028130608117209,
+    "accuracy_min": 0.16666666666666666,
+    "accuracy_max": 0.1875,
+    "macro_f1_mean": 0.1679217611341267,
+    "macro_f1_stdev": 0.012836349035578122,
+    "runs": [
+      {
+        "run": 0,
+        "accuracy": 0.16666666666666666,
+        "macro_f1": 0.15360595199304877,
+        "unparseable_rate": 0.0
+      },
+      {
+        "run": 1,
+        "accuracy": 0.1875,
+        "macro_f1": 0.17840608465608465,
+        "unparseable_rate": 0.0
+      },
+      {
+        "run": 2,
+        "accuracy": 0.1875,
+        "macro_f1": 0.17175324675324674,
+        "unparseable_rate": 0.0
+      }
+    ]
+  },
+  {
+    "prompt_file": "v2_fewshot.txt",
+    "n_runs": 3,
+    "temperature": 0.3,
+    "accuracy_mean": 0.2569444444444444,
+    "accuracy_stdev": 0.012028130608117193,
+    "accuracy_min": 0.25,
+    "accuracy_max": 0.2708333333333333,
+    "macro_f1_mean": 0.1457436307856476,
+    "macro_f1_stdev": 0.022564163557560447,
+    "runs": [
+      {
+        "run": 0,
+        "accuracy": 0.2708333333333333,
+        "macro_f1": 0.1717687074829932,
+        "unparseable_rate": 0.0
+      },
+      {
+        "run": 1,
+        "accuracy": 0.25,
+        "macro_f1": 0.13165266106442577,
+        "unparseable_rate": 0.0
+      },
+      {
+        "run": 2,
+        "accuracy": 0.25,
+        "macro_f1": 0.1338095238095238,
+        "unparseable_rate": 0.0
+      }
+    ]
+  },
+  {
+    "prompt_file": "v3_cot.txt",
+    "n_runs": 3,
+    "temperature": 0.3,
+    "accuracy_mean": 0.2569444444444444,
+    "accuracy_stdev": 0.012028130608117193,
+    "accuracy_min": 0.25,
+    "accuracy_max": 0.2708333333333333,
+    "macro_f1_mean": 0.11395045632333767,
+    "macro_f1_stdev": 0.02271087644563975,
+    "runs": [
+      {
+        "run": 0,
+        "accuracy": 0.2708333333333333,
+        "macro_f1": 0.14015645371577573,
+        "unparseable_rate": 0.0
+      },
+      {
+        "run": 1,
+        "accuracy": 0.25,
+        "macro_f1": 0.1,
+        "unparseable_rate": 0.0
+      },
+      {
+        "run": 2,
+        "accuracy": 0.25,
+        "macro_f1": 0.10169491525423728,
+        "unparseable_rate": 0.0
+      }
+    ]
+  },
+  {
+    "prompt_file": "v4_strict_format.txt",
+    "n_runs": 3,
+    "temperature": 0.3,
+    "accuracy_mean": 0.1875,
+    "accuracy_stdev": 0.0,
+    "accuracy_min": 0.1875,
+    "accuracy_max": 0.1875,
+    "macro_f1_mean": 0.18717188304511517,
+    "macro_f1_stdev": 0.0014471793554192494,
+    "runs": [
+      {
+        "run": 0,
+        "accuracy": 0.1875,
+        "macro_f1": 0.18563512361466328,
+        "unparseable_rate": 0.0
+      },
+      {
+        "run": 1,
+        "accuracy": 0.1875,
+        "macro_f1": 0.18737183868762816,
+        "unparseable_rate": 0.0
+      },
+      {
+        "run": 2,
+        "accuracy": 0.1875,
+        "macro_f1": 0.18850868683305405,
+        "unparseable_rate": 0.0
+      }
+    ]
+  },
+  {
+    "prompt_file": "v5_rubric_based.txt",
+    "n_runs": 3,
+    "temperature": 0.3,
+    "accuracy_mean": 0.2638888888888889,
+    "accuracy_stdev": 0.012028130608117193,
+    "accuracy_min": 0.25,
+    "accuracy_max": 0.2708333333333333,
+    "macro_f1_mean": 0.12910980864470667,
+    "macro_f1_stdev": 0.023759329407755332,
+    "runs": [
+      {
+        "run": 0,
+        "accuracy": 0.2708333333333333,
+        "macro_f1": 0.14190981432360744,
+        "unparseable_rate": 0.0
+      },
+      {
+        "run": 1,
+        "accuracy": 0.2708333333333333,
+        "macro_f1": 0.14372469635627533,
+        "unparseable_rate": 0.0
+      },
+      {
+        "run": 2,
+        "accuracy": 0.25,
+        "macro_f1": 0.10169491525423728,
+        "unparseable_rate": 0.0
+      }
+    ]
+  }
+]

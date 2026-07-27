@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prompt Optimization Dashboard</title>
+    <!-- Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+    <div class="app-container">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-icon">⚡</div>
+                <h1>PromptOpt</h1>
+            </div>
+            
+            <nav class="sidebar-menu">
+                <button class="menu-item active" data-target="dashboard">
+                    <span class="icon">📊</span> Dashboard
+                </button>
+                <button class="menu-item" data-target="prompts">
+                    <span class="icon">📝</span> Prompt Editor
+                </button>
+                <button class="menu-item" data-target="dataset">
+                    <span class="icon">🗂️</span> Dataset Viewer
+                </button>
+                <button class="menu-item" data-target="controls">
+                    <span class="icon">⚙️</span> Run Console
+                </button>
+            </nav>
+            
+            <div class="sidebar-status">
+                <div class="status-header">
+                    <span class="status-dot pulse-green" id="status-dot"></span>
+                    <span class="status-label" id="status-text">System Idle</span>
+                </div>
+                <div class="status-details" id="status-subtext">Ready for execution</div>
+                <button class="btn-console-shortcut" id="btn-show-console">View Live Logs 🖥️</button>
+            </div>
+        </aside>
+        
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- Dashboard View -->
+            <section id="view-dashboard" class="content-view active">
+                <div class="view-header">
+                    <h2>Performance Insights</h2>
+                    <p>Overview of variant benchmarks, variance analysis, and optimization progression.</p>
+                </div>
+                
+                <!-- KPI Grid -->
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-label">Top Macro F1</div>
+                        <div class="kpi-value" id="kpi-f1">--</div>
+                        <div class="kpi-subtext" id="kpi-f1-sub">Best variant score</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">Highest Accuracy</div>
+                        <div class="kpi-value" id="kpi-acc">--</div>
+                        <div class="kpi-subtext" id="kpi-acc-sub">Max exact matches</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">Best Prompt</div>
+                        <div class="kpi-value truncate-text" id="kpi-best-prompt">--</div>
+                        <div class="kpi-subtext">Optimized template seed</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">Dataset Size</div>
+                        <div class="kpi-value" id="kpi-dataset-size">--</div>
+                        <div class="kpi-subtext">stratified tickets</div>
+                    </div>
+                </div>
+                
+                <!-- Dashboard Grid -->
+                <div class="dashboard-grid">
+                    
+                    <!-- Scoreboard Chart Panel -->
+                    <div class="panel chart-panel">
+                        <div class="panel-header">
+                            <h3>Baseline Scoreboard Comparison</h3>
+                            <span class="panel-actions">F1 vs. Accuracy</span>
+                        </div>
+                        <div class="panel-body">
+                            <div class="chart-container" id="scoreboard-chart-container">
+                                <!-- SVG Chart will be injected dynamically -->
+                                <div class="chart-placeholder">No data available. Go to "Run Console" to execute baseline.</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Variance Distribution Panel -->
+                    <div class="panel chart-panel">
+                        <div class="panel-header">
+                            <h3>Variance Distribution (Confidence Spread)</h3>
+                            <span class="panel-actions">Min / Max / Mean Range</span>
+                        </div>
+                        <div class="panel-body">
+                            <div class="chart-container" id="variance-chart-container">
+                                <div class="chart-placeholder">No variance data available. Execute "Variance Analysis" in the Run Console.</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Optimization Progression Panel -->
+                    <div class="panel chart-panel full-width">
+                        <div class="panel-header">
+                            <h3>Optimization Loop Progression</h3>
+                            <span class="panel-actions" id="opt-stats">F1 Progression</span>
+                        </div>
+                        <div class="panel-body">
+                            <div class="chart-container" id="optimization-chart-container">
+                                <div class="chart-placeholder">No optimization loop data available. Execute "Run Optimizer" in the Run Console.</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+            </section>
+            
+            <!-- Prompts View -->
+            <section id="view-prompts" class="content-view">
+                <div class="view-header">
+                    <h2>Prompt Templates</h2>
+                    <p>Manage, view, and edit prompt variants. Click Save to overwrite existing templates.</p>
+                </div>
+                
+                <div class="prompts-layout">
+                    <div class="prompts-list-panel panel">
+                        <h3>Select Template</h3>
+                        <div class="templates-list" id="templates-list-container">
+                            <!-- Populated via JS -->
+                        </div>
+                        <div class="prompt-creator">
+                            <h4>Create New Template</h4>
+                            <input type="text" id="new-prompt-name" placeholder="e.g. v6_custom_rules.txt">
+                            <button class="btn btn-secondary btn-full" id="btn-create-prompt">Create Template</button>
+                        </div>
+                    </div>
+                    
+                    <div class="prompt-editor-panel panel">
+                        <div class="editor-header">
+                            <h3 id="current-editing-prompt-name">Select a prompt template to edit</h3>
+                            <button class="btn btn-primary" id="btn-save-prompt" disabled>Save Changes</button>
+                        </div>
+                        <div class="editor-body">
+                            <div class="editor-instructions">
+                                <span class="badge badge-info">Placeholder REQUIRED</span> Include the <code>{text}</code> placeholder in the template for the raw ticket description input injection.
+                            </div>
+                            <textarea id="prompt-content-textarea" placeholder="Load or write a prompt..." disabled></textarea>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Dataset View -->
+            <section id="view-dataset" class="content-view">
+                <div class="view-header">
+                    <h2>Stratified Ticket Dataset</h2>
+                    <p>Search and review the 48 labeled customer support tickets used for benchmarking.</p>
+                </div>
+                
+                <div class="panel">
+                    <div class="table-filters">
+                        <div class="search-box">
+                            <input type="text" id="dataset-search" placeholder="Search ticket text or subject...">
+                        </div>
+                        <div class="select-box">
+                            <select id="dataset-filter-priority">
+                                <option value="">All Priorities</option>
+                                <option value="low">Low</option>
+                                <option value="medium">Medium</option>
+                                <option value="high">High</option>
+                                <option value="critical">Critical</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="table-wrapper">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Subject</th>
+                                    <th>Description (Snippet)</th>
+                                    <th>Ground Truth Label</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dataset-table-body">
+                                <!-- Populated via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Controls / Console View -->
+            <section id="view-controls" class="content-view">
+                <div class="view-header">
+                    <h2>Run Console</h2>
+                    <p>Configure evaluation properties, API tokens, and run optimization routines.</p>
+                </div>
+                
+                <div class="controls-layout">
+                    <!-- Left: Config and Runs -->
+                    <div class="controls-settings">
+                        
+                        <!-- Environment Configuration -->
+                        <div class="panel">
+                            <h3>Environment Configuration</h3>
+                            <div class="config-form">
+                                <div class="form-group row">
+                                    <label for="config-dry-run">Dry Run Mode</label>
+                                    <div class="toggle-switch">
+                                        <input type="checkbox" id="config-dry-run" checked>
+                                        <span class="slider"></span>
+                                    </div>
+                                    <small>Uses local keyword heuristics instead of calling Anthropic API.</small>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="config-model">Anthropic Model Name</label>
+                                    <select id="config-model">
+                                        <option value="claude-haiku-4-5-20251001">claude-haiku-4-5-20251001 (Fast/Standard)</option>
+                                        <option value="claude-3-5-sonnet-latest">claude-3-5-sonnet-latest (Accurate/Complex)</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group" id="apikey-group">
+                                    <label for="config-apikey">Anthropic API Key</label>
+                                    <input type="password" id="config-apikey" placeholder="sk-ant-...">
+                                    <span class="badge badge-success" id="apikey-saved-badge" style="display: none;">API Key Set</span>
+                                </div>
+                                
+                                <button class="btn btn-secondary btn-full" id="btn-save-config">Save Environment Config</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Pipeline Controls -->
+                        <div class="panel">
+                            <h3>Pipeline Controls</h3>
+                            <div class="action-cards">
+                                
+                                <!-- Baseline Card -->
+                                <div class="action-card">
+                                    <div class="action-details">
+                                        <h4>Baseline Scoreboard</h4>
+                                        <p>Evaluates all prompt variants (v1 - v5) once on the full dataset at temperature 0.</p>
+                                    </div>
+                                    <button class="btn btn-primary" id="btn-run-baseline">Run Baseline</button>
+                                </div>
+                                
+                                <!-- Variance Card -->
+                                <div class="action-card">
+                                    <div class="action-details">
+                                        <h4>Variance Report</h4>
+                                        <p>Runs all variants N=3 times at temperature 0.3 to measure response non-determinism spread.</p>
+                                    </div>
+                                    <button class="btn btn-primary" id="btn-run-variance">Run Variance</button>
+                                </div>
+                                
+                                <!-- Optimizer Card -->
+                                <div class="action-card">
+                                    <div class="action-details">
+                                        <h4>Optimizer Loop</h4>
+                                        <p>Proposes revisions based on failure cases and verifies improvement over iterations.</p>
+                                    </div>
+                                    <div class="optimizer-options">
+                                        <div class="form-group-compact">
+                                            <label for="opt-seed-select">Seed:</label>
+                                            <select id="opt-seed-select">
+                                                <!-- Populated via JS -->
+                                            </select>
+                                        </div>
+                                        <div class="form-group-compact">
+                                            <label for="opt-iterations">Iterations: <span id="opt-iter-val">3</span></label>
+                                            <input type="range" id="opt-iterations" min="1" max="5" value="3">
+                                        </div>
+                                    </div>
+                                    <button class="btn btn-primary" id="btn-run-optimizer">Start Optimizer</button>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Right: Live Logs terminal -->
+                    <div class="console-panel panel">
+                        <div class="panel-header">
+                            <h3>Live Logs Console</h3>
+                            <div class="panel-actions">
+                                <button class="btn-icon" id="btn-clear-console" title="Clear Console">🧹 Clear</button>
+                            </div>
+                        </div>
+                        <div class="console-body" id="console-output">
+                            <div class="console-line system-msg">Console initialized. Ready to execute commands...</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+        </main>
+    </div>
+    
+    <!-- Modal: View Labeled Ticket -->
+    <div class="modal-overlay" id="ticket-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modal-ticket-id">Ticket Details</h3>
+                <button class="modal-close" id="modal-close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="meta-row">
+                    <div>
+                        <strong>Subject:</strong> <span id="modal-ticket-subject">--</span>
+                    </div>
+                    <div>
+                        <strong>Ground Truth Label:</strong> 
+                        <span class="badge" id="modal-ticket-label">--</span>
+                    </div>
+                </div>
+                <div class="ticket-text-box">
+                    <p id="modal-ticket-text">--</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "n_checked": 10,
+  "agreement_rate": 1.0,
+  "judge_calls": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "human_labels": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "disagreements": []
+}

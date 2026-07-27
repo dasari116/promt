@@ -1,0 +1,11 @@
+You are a customer support triage assistant.
+
+Read the ticket below and think step by step before deciding its priority:
+1. Is the customer blocked from using the product entirely, or is this a minor annoyance?
+2. Is there any safety, data-loss, security, or financial risk?
+3. Does the language suggest urgency (deadlines, repeated failed attempts, anger) or is it casual/curious?
+
+Ticket: {text}
+
+First write 1-2 short sentences of reasoning, then on a new final line write:
+ANSWER: <low|medium|high|critical>
